@@ -619,22 +619,69 @@ footer {
   border-top: 1px solid var(--border);
   color: var(--faint);
   font-size: 0.85rem;
-  text-align: center;
 }
+/* The note on the left, the Visitors button on the right */
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.footer-note { margin: 0; }
+.visitors-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -5px -8px;
+  padding: 5px 8px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.visitors-toggle[hidden] { display: none; }
+.visitors-toggle:hover { color: var(--accent); }
+.visitors-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.visitors-toggle svg { width: 15px; height: 15px; fill: currentColor; }
+.visitors-toggle .chev { width: 16px; height: 16px; margin-left: -3px; transition: transform 0.2s; }
+.visitors-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
 
-/* MapMyVisitors widget; it sizes itself to this box's width */
+/* The MapMyVisitors widget, folded away until the button opens it. Folded, the panel keeps its full
+   width (never display: none), because the widget sizes the map to this box once, as it loads.
+   The map is dark in both themes, like the gallery card above it. */
+.visitors-panel { height: 0; overflow: hidden; visibility: hidden; }
+footer.map-open .visitors-panel { height: auto; overflow: visible; visibility: visible; }
 .visitor-map {
-  width: 300px;
-  max-width: 100%;
-  margin: 0 auto 18px;
-  border-radius: 10px;
+  margin-top: 16px;
+  border-radius: 14px;
   overflow: hidden;
+  background: #141922;   /* the map's ocean colour (co= in the widget's address) */
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.16);
 }
-.visitor-map:empty { display: none; }
+footer.map-open .visitor-map { animation: map-in 0.35s ease both; }
+@keyframes map-in { from { opacity: 0; transform: translateY(-8px); } }
 .visitor-map a:hover { text-decoration: none; }
+/* The map's background picture has + and − buttons painted in its corner, but the widget turns
+   zooming off, so they do nothing: mask that corner out and the ocean colour behind it shows
+   (the buttons are 21×37px on narrow maps, 33×61px on wide ones). A mask rather than a patch on
+   top, which would let a hairline of white through along the rounded corner. */
+.mapmyvisitors-map {
+  -webkit-mask: linear-gradient(#000 0 0) left bottom / 38px 66px no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) left bottom / 38px 66px no-repeat exclude, linear-gradient(#000 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  footer.map-open .visitor-map { animation: none; }
+  .visitors-toggle .chev { transition: none; }
+}
 
 /* ============ Responsive ============ */
-/* Below 800px the six section links no longer fit beside the name. With JavaScript
+/* Below 800px the section links would crowd the name. With JavaScript
    running (the "js" class on <html>) they fold into a drop-down opened by the menu
    button; without it they become a row that scrolls sideways. */
 @media (max-width: 800px) {
@@ -697,4 +744,6 @@ footer {
   .gallery-teaser { --teaser-r: 104px; --teaser-h: 72px; flex-direction: column; align-items: stretch; gap: 0; padding: 0 22px 24px; }
   .teaser-scene { flex: 0 0 auto; height: 210px; margin: 0 -22px; }
   .teaser-title { font-size: 1.4rem; }
+  /* the note and the Visitors button stacked, centred */
+  .footer-bar { flex-direction: column; gap: 10px; text-align: center; }
 }

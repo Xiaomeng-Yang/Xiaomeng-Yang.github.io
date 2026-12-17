@@ -38,12 +38,11 @@
   <div class="topnav-inner">
     <a href="#about" class="nav-brand">Xiaomeng Yang</a>
     <div class="nav-links" id="nav-links">
-      <a href="#about">About</a>
-      <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
       <a href="#teaching">Teaching</a>
       <a href="#education">Education</a>
+      <a href="#gallery">Gallery</a>
     </div>
     <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
     <button id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
@@ -88,11 +87,10 @@
   <section class="about">
     <p>I am a Ph.D. candidate in Computer Engineering at <strong>Northeastern University</strong>, co-advised by
       <a href="https://coe.northeastern.edu/people/wang-yanzhi/" target="_blank" rel="noopener">Prof. Yanzhi Wang</a> and
-      <a href="https://coe.northeastern.edu/people/zhang-xuan-silvia/" target="_blank" rel="noopener">Prof. Xuan Zhang</a>.
-      My research interests span <strong>video generation</strong>, <strong>world models</strong>,
-      <strong>efficient generative models</strong>, <strong>multimodal learning</strong>, and
-      <strong>visual understanding</strong>. Recently, I have been working on world action models for robot manipulation
-      and on efficient diffusion models for video generation.</p>
+      <a href="https://coe.northeastern.edu/people/zhang-xuan-silvia/" target="_blank" rel="noopener">Prof. Xuan Zhang</a>.</p>
+    <p>My research focuses on <strong>video generation</strong> and <strong>world models</strong>, with an emphasis on
+      efficiency and controllability. I'm particularly interested in how generative models can become more adaptive
+      and interactive.</p>
     <p>Previously, I earned my master's degree at the University of Chinese Academy of Sciences, where I worked with
       <a href="https://intimelab.github.io/" target="_blank" rel="noopener">Prof. Yu Zhou</a> on visual text analysis
       and understanding. I hold dual bachelor's degrees in Computer Engineering from the University of Illinois
@@ -130,7 +128,7 @@
       <a class="pub-title" href="https://xiaomeng-yang.github.io/Event-aligned-WAM/" target="_blank" rel="noopener">Event-Aligned Visual Action Reasoning for World Action Models</a>
       <p class="pub-authors"><span class="me">Xiaomeng Yang</span>, Yushu Wu, Yi Gao, Yuhao Lei, Xuan Zhang, Pu Zhao, Yanzhi Wang</p>
       <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2027</p>
-      <p class="pub-desc">An event-aligned visual action reasoning framework that organizes visual-action prediction around interaction events, with an execution validity head that identifies the valid portion of each predicted action sequence.</p>
+      <p class="pub-desc">How should world models allocate their visual predictions over time? We introduce event-aligned temporal modeling to capture meaningful interactions under a fixed visual prediction budget.</p>
       <p class="pub-links">
         <a href="https://arxiv.org/abs/2610.09427" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg>Paper</a>
         <a href="https://xiaomeng-yang.github.io/Event-aligned-WAM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.96 7.96 0 0 1 0-4h3.38a16.6 16.6 0 0 0-.14 2c0 .68.05 1.35.14 2H4.26zm.84 2h2.95a15.7 15.7 0 0 0 1.38 3.56A8.03 8.03 0 0 1 5.1 16zm2.95-8H5.1a8.03 8.03 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.05 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82A13.68 13.68 0 0 1 12 19.96zM14.34 14H9.66a14.8 14.8 0 0 1-.16-2c0-.68.06-1.35.16-2h4.68c.1.65.16 1.32.16 2s-.06 1.35-.16 2zm.25 5.56A15.7 15.7 0 0 0 15.95 16h2.95a8.03 8.03 0 0 1-4.31 3.56zM16.36 14c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38a7.96 7.96 0 0 1 0 4h-3.38z"/></svg>Project</a>
@@ -260,18 +258,24 @@
     <span class="teaser-text">
       <span class="teaser-kicker">Just for fun</span>
       <span class="teaser-title">Paintings &amp; sketches</span>
-      <span class="teaser-desc">I enjoy drawing, painting, and experimenting with AI-generated art and media. Here's a little 3D gallery of some of my favorite creations. Still a work in progress, more coming soon 🎨</span>
+      <span class="teaser-desc">I enjoy drawing, painting, and experimenting with generative AI as a creative medium. Here's a little 3D gallery of my artwork over the years. More coming soon 🎨</span>
       <span class="teaser-cta">Enter the gallery<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span>
     </span>
   </a>
 
   <footer>
-    <!-- Visitor map + pageview count (MapMyVisitors, same widget as lin-zhao-resolve.github.io).
-         Create a free map widget for https://xiaomeng-yang.github.io at https://mapmyvisitors.com and paste its
-         snippet inside the div, e.g. <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=YOUR_ID&cl=ffffff&w=a"></script>
-         The div stays hidden while it is empty. -->
-    <div class="visitor-map"><script async type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=l8WmnG6ze5vw4HQeDnWQz_6A8D46RhPjB4DhZvIxcKw&cl=ffffff&w=a"></script></div>
-    &copy; 2026 Xiaomeng Yang. Built with plain HTML &amp; CSS, hosted on GitHub Pages.
+    <div class="footer-bar">
+      <p class="footer-note">&copy; 2026 Xiaomeng Yang. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</p>
+      <button type="button" class="visitors-toggle" id="visitors-toggle" aria-expanded="false" aria-controls="visitors-panel" title="Visitor map" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.96 7.96 0 0 1 0-4h3.38a16.6 16.6 0 0 0-.14 2c0 .68.05 1.35.14 2H4.26zm.84 2h2.95a15.7 15.7 0 0 0 1.38 3.56A8.03 8.03 0 0 1 5.1 16zm2.95-8H5.1a8.03 8.03 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.05 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82A13.68 13.68 0 0 1 12 19.96zM14.34 14H9.66a14.8 14.8 0 0 1-.16-2c0-.68.06-1.35.16-2h4.68c.1.65.16 1.32.16 2s-.06 1.35-.16 2zm.25 5.56A15.7 15.7 0 0 0 15.95 16h2.95a8.03 8.03 0 0 1-4.31 3.56zM16.36 14c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38a7.96 7.96 0 0 1 0 4h-3.38z"/></svg>Visitors<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+    </div>
+    <!-- Visitor map (MapMyVisitors, same widget as lin-zhao-resolve.github.io). Its script loads with the
+         page, so every visit is counted whether or not anyone opens the map; the map waits, folded away,
+         under the Visitors button, which appears once the widget has loaded (an ad blocker may stop it).
+         In the script's address co, cl and ct are the ocean, land and text colours; the map takes this
+         box's width as it loads. -->
+    <div class="visitors-panel" id="visitors-panel">
+      <div class="visitor-map"><script async type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=l8WmnG6ze5vw4HQeDnWQz_6A8D46RhPjB4DhZvIxcKw&cl=313a47&co=141922&ct=c4cbd4&w=a"></script></div>
+    </div>
   </footer>
 
 </div>
@@ -363,6 +367,51 @@
     // A click on the dialog element itself, outside its card, is a click on the backdrop.
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) dialog.close();
+    });
+  })();
+
+  // Visitor map in the footer. The widget's own script counts the visit as the page loads; this only
+  // shows the Visitors button once the widget is on the page, and opens and closes the map under it.
+  (function () {
+    var footer = document.querySelector('footer');
+    var btn = document.getElementById('visitors-toggle');
+    var panel = document.getElementById('visitors-panel');
+    var box = panel && panel.querySelector('.visitor-map');
+    if (!footer || !btn || !box) return;
+    function widget() { return box.querySelector('#mapmyvisitors-widget'); }
+    function ready() {
+      if (!widget()) return false;
+      btn.hidden = false;
+      return true;
+    }
+    if (!ready() && window.MutationObserver) {
+      var watch = new MutationObserver(function () { if (ready()) watch.disconnect(); });
+      watch.observe(box, { childList: true });
+    }
+    // The widget fixes the map's width as it loads; if the window is narrower later (a phone
+    // turned upright, say), shrink the map to fit rather than cut it off.
+    function fit() {
+      var w = widget();
+      if (!w) return;
+      w.style.zoom = '';
+      var k = box.clientWidth / w.offsetWidth;
+      if (k < 1) w.style.zoom = k;
+    }
+    window.addEventListener('resize', fit);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      footer.classList.toggle('map-open', open);
+      if (!open) return;
+      fit();
+      // The map opens below the fold, at the very end of the page: scroll to the end, but on a
+      // short screen stop with the button just under the top bar.
+      var end = document.documentElement.scrollHeight - innerHeight;
+      var top = Math.min(end, scrollY + btn.getBoundingClientRect().top - 72);
+      if (top > scrollY) {
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: top, behavior: still ? 'instant' : 'smooth' });
+      }
     });
   })();
 </script>
