@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xiaomeng Yang</title>
   <script>
-    // Set theme before paint to avoid a flash of the wrong mode.
+    // Set theme before paint to avoid a flash of the wrong mode, and mark that
+    // JavaScript runs (the mobile menu depends on it).
     (function () {
+      document.documentElement.classList.add('js');
       try {
         var t = localStorage.getItem('theme');
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -15,24 +17,36 @@
     })();
   </script>
   <meta name="description" content="Xiaomeng Yang — PhD candidate at Northeastern University working on video generation, world models, and efficient generative models.">
+  <link rel="canonical" href="https://xiaomeng-yang.github.io/">
+  <!-- Link previews (LinkedIn, Slack, X, iMessage, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xiaomeng Yang">
+  <meta property="og:description" content="PhD candidate at Northeastern University working on video generation, world models, and efficient generative models.">
+  <meta property="og:url" content="https://xiaomeng-yang.github.io/">
+  <meta property="og:image" content="https://xiaomeng-yang.github.io/images/xmy_profile.jpg">
+  <meta property="og:image:width" content="766">
+  <meta property="og:image:height" content="766">
+  <meta property="og:image:alt" content="Photo of Xiaomeng Yang">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="images/xmy_profile.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Inter is self-hosted (rules at the top of home.css); start fetching the main file early -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
 <nav class="topnav">
   <div class="topnav-inner">
     <a href="#about" class="nav-brand">Xiaomeng Yang</a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
       <a href="#education">Education</a>
     </div>
     <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+    <button id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
   </div>
 </nav>
 <div class="wrap">
@@ -83,8 +97,11 @@
       <a href="https://intimelab.github.io/" target="_blank" rel="noopener">Prof. Yu Zhou</a> on visual text analysis
       and understanding. I hold dual bachelor's degrees in Computer Engineering from the University of Illinois
       Urbana-Champaign and Zhejiang University.</p>
-    <p>I'm always glad to connect about research ideas or potential collaborations — feel free to reach out by
-      <a href="mailto:yang.xiaome@northeastern.edu">email</a>.</p>
+    <p class="seeking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+      <span>I am actively seeking <strong>internship opportunities</strong> for <strong>Spring, Summer, or Fall 2027</strong>.</span></p>
+    <p>I'm always glad to connect about research ideas or potential collaborations, or simply to make friends — feel
+      free to reach out by <a href="mailto:yang.xiaome@northeastern.edu">email</a> or
+      <a class="wechat-link" href="images/wechat-qr.jpg">WeChat</a>.</p>
   </section>
 
   <!-- ================= NEWS ================= -->
@@ -92,6 +109,7 @@
   <h2 class="section" id="news">News</h2>
   <div class="news">
     <ul>
+      <li><span class="date">2026.12</span><span>Our work <a href="https://xiaomeng-yang.github.io/Event-aligned-WAM/" target="_blank" rel="noopener"><em>Event-Aligned Visual Action Reasoning for World Action Models</em></a> was accepted to <strong>ICLR 2027</strong>.</span></li>
       <li><span class="date">2026.06</span><span>Our work <a href="https://xiaomeng-yang.github.io/Prompt2Effect/" target="_blank" rel="noopener"><em>Prompt2Effect</em></a> was accepted to <strong>ECCV 2026</strong>.</span></li>
       <li><span class="date">2025.11</span><span>Passed the Ph.D. qualifying exam.</span></li>
       <li><span class="date">2025.09</span><span>Our work <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/baca5eb9e789dbfc45446715bc9f692e-Abstract-Conference.html" target="_blank" rel="noopener"><em>ALTER</em></a> was accepted to <strong>NeurIPS 2025</strong>.</span></li>
@@ -100,7 +118,10 @@
   </div>
 
   <!-- ================= PUBLICATIONS ================= -->
-  <h2 class="section" id="publications">Selected Publications</h2>
+  <div class="section-head">
+    <h2 class="section" id="publications">Selected Publications</h2>
+    <a class="section-link" href="https://scholar.google.com/citations?user=zVGWO5MAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="All publications on Google Scholar" title="Full publication list on Google Scholar"><span>All<span class="wide-only"> publications</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 18 5 16.6 14.6 7H6V5h12v12h-2V8.4z"/></svg></a>
+  </div>
 
   <!-- Event-Aligned WAM -->
   <div class="pub">
@@ -108,7 +129,7 @@
     <div class="pub-body">
       <a class="pub-title" href="https://xiaomeng-yang.github.io/Event-aligned-WAM/" target="_blank" rel="noopener">Event-Aligned Visual Action Reasoning for World Action Models</a>
       <p class="pub-authors"><span class="me">Xiaomeng Yang</span>, Yushu Wu, Yi Gao, Yuhao Lei, Xuan Zhang, Pu Zhao, Yanzhi Wang</p>
-      <p class="pub-venue"><b>arXiv</b> preprint, 2026</p>
+      <p class="pub-venue">International Conference on Learning Representations (<b>ICLR</b>), 2027</p>
       <p class="pub-desc">An event-aligned visual action reasoning framework that organizes visual-action prediction around interaction events, with an execution validity head that identifies the valid portion of each predicted action sequence.</p>
       <p class="pub-links">
         <a href="https://arxiv.org/abs/2610.09427" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg>Paper</a>
@@ -125,6 +146,7 @@
       <a class="pub-title" href="https://xiaomeng-yang.github.io/Prompt2Effect/" target="_blank" rel="noopener">Prompt2Effect: Training-Free Image-to-Video Model Specialization via LoRA Generation</a>
       <p class="pub-authors"><span class="me">Xiaomeng Yang</span>, Yanyu Li, Gordon Guocheng Qian, Ivan Skorokhodov, Viacheslav Ivanov, Avalon Vinella, Xuan Zhang, Yanzhi Wang, Sergey Tulyakov, Anil Kag</p>
       <p class="pub-venue">European Conference on Computer Vision (<b>ECCV</b>), 2026</p>
+      <p class="pub-org"><img src="images/logos/snap.png" alt="" width="18" height="18">Work done at Snap Inc.</p>
       <p class="pub-desc">A training-free framework that specializes image-to-video diffusion models via generated LoRAs for controllable video effects.</p>
       <p class="pub-links">
         <a href="https://arxiv.org/abs/2606.13971" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg>Paper</a>
@@ -135,7 +157,7 @@
 
   <!-- ALTER -->
   <div class="pub">
-    <img class="pub-thumb" src="images/publications/alter.png" alt="">
+    <img class="pub-thumb" src="images/publications/alter.webp" width="1000" height="489" loading="lazy" alt="">
     <div class="pub-body">
       <a class="pub-title" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/baca5eb9e789dbfc45446715bc9f692e-Abstract-Conference.html" target="_blank" rel="noopener">ALTER: All-in-one Layer Pruning and Temporal Expert Routing for Efficient Diffusion Generation</a>
       <p class="pub-authors"><span class="me">Xiaomeng Yang</span>*, Lei Lu*, Qihui Fan, Changdi Yang, Juyi Lin, Yanzhi Wang, Xuan Zhang, Shangqian Gao&ensp;<span style="color:var(--faint);font-size:0.85em;">(* equal contribution)</span></p>
@@ -150,7 +172,7 @@
 
   <!-- IPAD -->
   <div class="pub">
-    <img class="pub-thumb" src="images/publications/ipad.png" alt="">
+    <img class="pub-thumb" src="images/publications/ipad.webp" width="1000" height="467" loading="lazy" alt="">
     <div class="pub-body">
       <a class="pub-title" href="https://link.springer.com/article/10.1007/s11263-025-02443-1" target="_blank" rel="noopener">IPAD: Iterative, Parallel, and Diffusion-based Network for Scene Text Recognition</a>
       <p class="pub-authors"><span class="me">Xiaomeng Yang</span>, Zhi Qiao, Yu Zhou</p>
@@ -179,6 +201,19 @@
       <p class="exp-role">Research Intern, Tomorrow Advancing Life (TAL)</p>
       <p class="exp-meta">Nov 2022 – Jun 2024 · Beijing, China</p>
       <p class="exp-desc">Worked on scene text recognition.</p>
+    </div>
+  </div>
+
+  <!-- ================= TEACHING ================= -->
+  <h2 class="section" id="teaching">Teaching</h2>
+  <div class="exp">
+    <img class="exp-logo" src="images/logos/neu.png" alt="Northeastern University">
+    <div class="exp-body">
+      <p class="exp-role">Teaching Assistant, Northeastern University</p>
+      <ul class="courses">
+        <li>EECE 7352: Computer Architecture <span class="term">· Fall 2026</span></li>
+        <li>EECE 2140: Computing Fundamentals for Engineers <span class="term">· Summer II 2026</span></li>
+      </ul>
     </div>
   </div>
 
@@ -215,6 +250,15 @@
   </footer>
 
 </div>
+
+<!-- WeChat QR code, opened by the WeChat link in About (which opens the image itself if this can't run) -->
+<dialog id="wechat-dialog" class="qr-dialog" aria-labelledby="wechat-title">
+  <div class="qr-card">
+    <form method="dialog"><button class="qr-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></form>
+    <p class="qr-title" id="wechat-title">Add me on WeChat</p>
+    <img src="images/wechat-qr.jpg" width="600" height="805" loading="lazy" alt="WeChat QR code to add Xiaomeng Yang as a friend">
+  </div>
+</dialog>
 
 <script>
   (function () {
@@ -254,6 +298,47 @@
       var p = videos[i].play();
       if (p && p.catch) p.catch(function () {});
     }
+  })();
+
+  // Mobile menu: on narrow screens the section links fold into a drop-down under the bar.
+  (function () {
+    var nav = document.querySelector('.topnav');
+    var btn = document.getElementById('nav-toggle');
+    var menuIcon = btn.innerHTML;
+    var closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      btn.innerHTML = open ? closeIcon : menuIcon;
+    }
+    btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    // Close it once a section is chosen, on a tap outside the bar, or with Escape.
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (!nav.contains(e.target) || e.target.closest('.nav-links a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+    });
+  })();
+
+  // WeChat QR code: the WeChat link opens it in a dialog. Where <dialog> isn't
+  // supported the link keeps its default action and opens the image itself.
+  (function () {
+    var dialog = document.getElementById('wechat-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var links = document.querySelectorAll('a.wechat-link');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        dialog.showModal();
+      });
+    }
+    // A click on the dialog element itself, outside its card, is a click on the backdrop.
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
   })();
 </script>
 </body>

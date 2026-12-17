@@ -1,3 +1,18 @@
+/* ============ Fonts ============ */
+/* Inter, self-hosted in assets/fonts (SIL Open Font License, see Inter-OFL.txt): the same files
+   and rules Google Fonts served. One variable font per character set, declared once for each
+   weight the page uses; a character set only downloads if the page has characters from it. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* ============ Base ============ */
 :root {
   --text: #1f2937;
@@ -99,8 +114,9 @@ body {
 }
 .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
-/* ============ Theme toggle ============ */
-#theme-toggle {
+/* ============ Theme toggle (and the menu button, which looks the same) ============ */
+#theme-toggle,
+#nav-toggle {
   flex: 0 0 auto;
   width: 36px;
   height: 36px;
@@ -114,12 +130,16 @@ body {
   justify-content: center;
   transition: color 0.15s, border-color 0.15s, transform 0.15s;
 }
-#theme-toggle:hover {
+#theme-toggle:hover,
+#nav-toggle:hover {
   color: var(--accent);
   border-color: var(--accent);
   transform: translateY(-1px);
 }
-#theme-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+#theme-toggle svg,
+#nav-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+/* The menu button only shows on narrow screens (see Responsive) */
+#nav-toggle { display: none; }
 
 /* Offset anchored sections so they clear the sticky nav */
 header.hero { scroll-margin-top: 64px; }
@@ -155,6 +175,28 @@ h2.section::before {
   border-radius: 3px;
   background: var(--accent);
 }
+
+/* Section heading with a link on the right (e.g. the full publication list).
+   The wrapper takes over the heading's margins and bottom rule. */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 58px 0 20px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+.section-head h2.section { flex: 1 1 auto; margin: 0; padding: 0; border: 0; }
+.section-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.section-link svg { width: 14px; height: 14px; fill: currentColor; }
 
 /* ============ Header ============ */
 header.hero {
@@ -234,6 +276,19 @@ header.hero {
 p { margin: 0 0 15px; }
 .about p:last-child { margin-bottom: 0; }
 .about strong { color: var(--heading); font-weight: 650; }
+/* Highlighted note in the About section (internship availability) */
+.about .seeking {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--heading);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 12px;
+}
+/* margin-top centres the icon on the first line of text */
+.about .seeking svg { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 4px; fill: var(--accent); }
 
 /* ============ News ============ */
 .news {
@@ -299,6 +354,23 @@ p { margin: 0 0 15px; }
 .pub-authors .me { font-weight: 700; color: var(--heading); }
 .pub-venue { font-size: 0.93rem; font-style: italic; color: var(--muted); margin: 0 0 7px; }
 .pub-venue b { color: var(--text); font-style: normal; }
+/* Tag under the venue saying where the work was done, with the company's icon */
+.pub-org {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 3px 11px 3px 4px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.pub-org img { width: 18px; height: 18px; border-radius: 5px; }
 .pub-desc { font-size: 0.93rem; color: var(--text); margin: 0 0 8px; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .pub-links a {
@@ -324,25 +396,28 @@ p { margin: 0 0 15px; }
 .exp {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
   padding: 16px 0;
   border-bottom: 1px solid var(--border);
 }
 .exp:last-of-type { border-bottom: none; }
+/* Same size and shape as the Education logos, with no frame */
 .exp-logo {
-  flex: 0 0 62px;
-  width: 62px;
-  height: 62px;
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
-  border-radius: 14px;
-  background: #fff;
-  border: 1px solid var(--border);
-  padding: 6px;
+  border-radius: 10px;
 }
 .exp-body { flex: 1 1 auto; }
 .exp-role { font-weight: 650; font-size: 1.02rem; color: var(--heading); margin: 0 0 3px; }
 .exp-meta { font-style: italic; color: var(--muted); font-size: 0.93rem; margin: 0 0 3px; }
 .exp-desc { color: var(--text); font-size: 0.94rem; margin: 0; }
+
+/* ============ Teaching ============ */
+.courses { list-style: none; margin: 0; padding: 0; font-size: 0.94rem; color: var(--text); }
+.courses li + li { margin-top: 2px; }
+.courses .term { color: var(--muted); font-style: italic; }
 
 /* ============ Education ============ */
 .entry { display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -354,12 +429,50 @@ p { margin: 0 0 15px; }
   object-fit: contain;
   border-radius: 10px;
 }
-:root[data-theme="dark"] .edu-logo,
-:root[data-theme="dark"] .exp-logo { background: #e9eaed; }
+:root[data-theme="dark"] .edu-logo { background: #e9eaed; }
 :root[data-theme="dark"] .pub-thumb { filter: brightness(0.9); }
 .entry .what { flex: 1 1 auto; }
 .entry .what .place { font-weight: 650; color: var(--heading); }
 .entry .what .detail { color: var(--muted); font-size: 0.94rem; }
+
+/* ============ WeChat QR dialog ============ */
+.qr-dialog {
+  width: min(320px, calc(100vw - 40px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.3);
+}
+.qr-dialog::backdrop { background: rgba(17, 24, 39, 0.55); }
+.qr-card { position: relative; padding: 16px 20px 20px; text-align: center; }
+.qr-title { margin: 0 0 12px; font-weight: 700; color: var(--heading); }
+.qr-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.qr-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.qr-close:hover { background: var(--accent-soft); color: var(--heading); }
+.qr-close svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* ============ Footer ============ */
 footer {
@@ -383,20 +496,52 @@ footer {
 .visitor-map a:hover { text-decoration: none; }
 
 /* ============ Responsive ============ */
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .topnav-inner { height: 52px; gap: 12px; padding: 0 14px; }
-  .nav-brand { display: none; }
+/* Below 800px the six section links no longer fit beside the name. With JavaScript
+   running (the "js" class on <html>) they fold into a drop-down opened by the menu
+   button; without it they become a row that scrolls sideways. */
+@media (max-width: 800px) {
   .nav-links {
     margin-left: 0;
     gap: 15px;
-    font-size: 0.85rem;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     white-space: nowrap;
   }
   .nav-links::-webkit-scrollbar { display: none; }
   #theme-toggle { margin-left: auto; }
+  .js #nav-toggle { display: inline-flex; }
+  .js .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 24px 10px;
+    overflow: visible;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 14px 24px rgba(17, 24, 39, 0.08);
+  }
+  .js .topnav.open .nav-links { display: flex; }
+  .js .nav-links a {
+    padding: 11px 2px;
+    font-size: 1rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .js .nav-links a:last-child { border-bottom: 0; }
+  .js .nav-links a:hover { color: var(--accent); }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .topnav-inner { height: 52px; gap: 12px; padding: 0 14px; }
+  /* Without JavaScript the name gives its room to the scrolling row of links */
+  .nav-brand { display: none; }
+  .js .nav-brand { display: block; }
+  .js .nav-links { padding: 4px 14px 10px; }
   header.hero {
     flex-direction: column-reverse;
     text-align: center;
@@ -406,6 +551,7 @@ footer {
   .links { justify-content: center; }
   .hero-text h1 { font-size: 2rem; }
   .hero-photo { width: 158px; height: 158px; }
+  .wide-only { display: none; }
   .pub { flex-direction: column; align-items: flex-start; gap: 14px; }
   .pub-thumb { width: 100%; height: auto; flex-basis: auto; }
   .exp, .entry { align-items: flex-start; }
