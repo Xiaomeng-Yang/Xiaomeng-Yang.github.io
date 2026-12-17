@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gallery · Xiaomeng Yang</title>
+  <script>
+    // The gallery is always dark (data-theme above). Mark that JavaScript runs: the 3D view,
+    // the filters and the viewer depend on it; without it the page is a plain wall of pictures.
+    document.documentElement.classList.add('js');
+  </script>
+  <meta name="description" content="Paintings by Xiaomeng Yang: oil pastels, ballpoint, and sketches from the old days.">
+  <link rel="canonical" href="https://xiaomeng-yang.github.io/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gallery · Xiaomeng Yang">
+  <meta property="og:description" content="Paintings by Xiaomeng Yang: oil pastels, ballpoint, and sketches from the old days.">
+  <meta property="og:url" content="https://xiaomeng-yang.github.io/gallery.html">
+  <meta property="og:image" content="https://xiaomeng-yang.github.io/images/gallery/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Framed paintings by Xiaomeng Yang floating in a dark room">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="images/xmy_profile.jpg">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- home.css brings the fonts and base styles; gallery.css is this page's own look -->
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+</head>
+<body class="g-body">
+
+<header class="g-bar">
+  <a class="g-home" href="index.html#gallery" title="Back to the homepage">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    <span class="g-home-name">Xiaomeng Yang</span>
+  </a>
+  <span class="g-crumb" aria-hidden="true">/</span>
+  <h1 class="g-heading">Gallery</h1>
+  <div class="g-filters" role="group" aria-label="Show">
+    <button type="button" class="g-chip" data-filter="all" aria-pressed="true">All <span class="g-count"></span></button>
+    <button type="button" class="g-chip" data-filter="oil-pastel" aria-pressed="false">Oil Pastel <span class="g-count"></span></button>
+    <button type="button" class="g-chip" data-filter="ballpoint" aria-pressed="false">Ballpoint <span class="g-count"></span></button>
+    <button type="button" class="g-chip" data-filter="old-days" aria-pressed="false">Old Days <span class="g-count"></span></button>
+  </div>
+  <div class="g-views" role="group" aria-label="Layout">
+    <button type="button" class="g-view" data-view="orbit" aria-pressed="true" title="Orbit: the paintings float round a turning ring">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.6" ry="4.2" transform="rotate(-24 12 12)" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+      <span>Orbit</span>
+    </button>
+    <button type="button" class="g-view" data-view="wall" aria-pressed="false" title="Wall: all the paintings in columns">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v10H3zm10 0h8v6h-8zM3 15h8v6H3zm10-4h8v10h-8z"/></svg>
+      <span>Wall</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- The 3D view. gallery.js fills it with cards made from the list below. -->
+  <section class="g-orbit" id="orbit" aria-label="Paintings on a turning ring" hidden>
+    <div class="g-stage"></div>
+    <p class="g-sr">Drag, scroll or use the arrow keys to turn the ring. Press Enter on a painting to open it.</p>
+  </section>
+
+  <!-- The paintings. To add one: put a large copy (at most about 1800px on the long side) in
+       images/gallery/full and a small one (720px on the long side) in images/gallery/thumb, e.g. with
+         magick in.jpg -resize 1800x1800\> -quality 84 images/gallery/full/NAME.webp
+         magick in.jpg -resize 720x720\> -quality 80 images/gallery/thumb/NAME.webp
+       then copy an entry below. data-size is the large copy's width x height, width/height on the img
+       the small one's. data-series is the filter it belongs to; "g-paper" gives a loose sheet (not a
+       framed picture) a white border. The order here is the order everywhere. -->
+  <ul class="g-wall" id="paintings">
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/roaring-waves.webp" data-size="1234x1756"><img src="images/gallery/thumb/roaring-waves.webp" width="506" height="720" alt="Roaring Waves" loading="lazy" decoding="async"></a>
+        <p class="g-name">Roaring Waves</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/poppy-field.webp" data-size="1788x1396"><img src="images/gallery/thumb/poppy-field.webp" width="720" height="562" alt="Poppy Field (Tribute to Monet)" loading="lazy" decoding="async"></a>
+        <p class="g-name">Poppy Field (Tribute to Monet)</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/zju-memory.webp" data-size="1083x817"><img src="images/gallery/thumb/zju-memory.webp" width="720" height="543" alt="ZJU Memory" loading="lazy" decoding="async"></a>
+        <p class="g-name">ZJU Memory</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/stilted-building.webp" data-size="1800x1357"><img src="images/gallery/thumb/stilted-building.webp" width="720" height="543" alt="Stilted Building" loading="lazy" decoding="async"></a>
+        <p class="g-name">Stilted Building</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/clouds.webp" data-size="1192x1780"><img src="images/gallery/thumb/clouds.webp" width="482" height="720" alt="Clouds" loading="lazy" decoding="async"></a>
+        <p class="g-name">Clouds</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/country-road.webp" data-size="1066x822"><img src="images/gallery/thumb/country-road.webp" width="720" height="555" alt="Country Road" loading="lazy" decoding="async"></a>
+        <p class="g-name">Country Road</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/a-whale-in-the-sea.webp" data-size="1748x1252"><img src="images/gallery/thumb/a-whale-in-the-sea.webp" width="720" height="516" alt="A Whale in the Sea" loading="lazy" decoding="async"></a>
+        <p class="g-name">A Whale in the Sea</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/foggy-forest.webp" data-size="740x1053"><img src="images/gallery/thumb/foggy-forest.webp" width="506" height="720" alt="Foggy Forest" loading="lazy" decoding="async"></a>
+        <p class="g-name">Foggy Forest</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/wisteria.webp" data-size="1800x758"><img src="images/gallery/thumb/wisteria.webp" width="720" height="303" alt="Wisteria (Tribute to Monet)" loading="lazy" decoding="async"></a>
+        <p class="g-name">Wisteria (Tribute to Monet)</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/cute-cat.webp" data-size="1800x1310"><img src="images/gallery/thumb/cute-cat.webp" width="720" height="524" alt="Cute Cat" loading="lazy" decoding="async"></a>
+        <p class="g-name">Cute Cat</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/yellow-flowers.webp" data-size="1116x1706"><img src="images/gallery/thumb/yellow-flowers.webp" width="471" height="720" alt="Yellow Flowers" loading="lazy" decoding="async"></a>
+        <p class="g-name">Yellow Flowers</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/single-tree.webp" data-size="1128x773"><img src="images/gallery/thumb/single-tree.webp" width="720" height="493" alt="Single Tree" loading="lazy" decoding="async"></a>
+        <p class="g-name">Single Tree</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/untitled.webp" data-size="1256x1800"><img src="images/gallery/thumb/untitled.webp" width="502" height="720" alt="Untitled" loading="lazy" decoding="async"></a>
+        <p class="g-name">Untitled</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="oil-pastel">
+        <a href="images/gallery/full/flowers-blossoming.webp" data-size="1744x1200"><img src="images/gallery/thumb/flowers-blossoming.webp" width="720" height="495" alt="Flowers Blossoming" loading="lazy" decoding="async"></a>
+        <p class="g-name">Flowers Blossoming</p>
+        <p class="g-meta">Oil Pastel</p>
+      </li>
+      <li class="g-item" data-series="ballpoint">
+        <a href="images/gallery/full/lion.webp" data-size="1356x1772"><img src="images/gallery/thumb/lion.webp" width="551" height="720" alt="Lion" loading="lazy" decoding="async"></a>
+        <p class="g-name">Lion</p>
+        <p class="g-meta">Ballpoint</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/ayanami-rei.webp" data-size="480x351"><img src="images/gallery/thumb/ayanami-rei.webp" width="480" height="351" alt="Ayanami Rei" loading="lazy" decoding="async"></a>
+        <p class="g-name">Ayanami Rei</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/asuna.webp" data-size="480x640"><img src="images/gallery/thumb/asuna.webp" width="480" height="640" alt="Asuna" loading="lazy" decoding="async"></a>
+        <p class="g-name">Asuna</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/miku.webp" data-size="480x640"><img src="images/gallery/thumb/miku.webp" width="480" height="640" alt="Miku" loading="lazy" decoding="async"></a>
+        <p class="g-name">Miku</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/lovely.webp" data-size="480x640"><img src="images/gallery/thumb/lovely.webp" width="480" height="640" alt="Lovely" loading="lazy" decoding="async"></a>
+        <p class="g-name">Lovely</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/twintail.webp" data-size="800x1066"><img src="images/gallery/thumb/twintail.webp" width="540" height="720" alt="Twintail" loading="lazy" decoding="async"></a>
+        <p class="g-name">Twintail</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/coloured-pencil.webp" data-size="640x874"><img src="images/gallery/thumb/coloured-pencil.webp" width="527" height="720" alt="Coloured Pencil" loading="lazy" decoding="async"></a>
+        <p class="g-name">Coloured Pencil</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/warship.webp" data-size="1637x1080"><img src="images/gallery/thumb/warship.webp" width="720" height="475" alt="Warship" loading="lazy" decoding="async"></a>
+        <p class="g-name">Warship</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+      <li class="g-item g-paper" data-series="old-days">
+        <a href="images/gallery/full/spider.webp" data-size="580x435"><img src="images/gallery/thumb/spider.webp" width="580" height="435" alt="Spider" loading="lazy" decoding="async"></a>
+        <p class="g-name">Spider</p>
+        <p class="g-meta">Old Days</p>
+      </li>
+  </ul>
+</main>
+
+<!-- Under the 3D view: what is in front, a hint, and a button that stops all motion -->
+<div class="g-hud" id="hud" hidden>
+  <p class="g-hint" id="hint"><span class="g-hint-mouse">Drag or scroll to spin · click a painting to open it</span><span class="g-hint-touch">Swipe to spin · tap a painting to open it</span></p>
+  <div class="g-now" id="now">
+    <p class="g-now-meta" id="now-meta"></p>
+    <p class="g-now-title" id="now-title"></p>
+  </div>
+  <button type="button" class="g-pause" id="pause" aria-pressed="false" aria-label="Pause the motion" title="Pause the motion">
+    <svg class="g-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
+    <svg class="g-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</div>
+
+<footer class="g-foot">&copy; 2026 Xiaomeng Yang · <a href="index.html">Homepage</a></footer>
+
+<!-- The viewer a painting opens in -->
+<dialog class="g-lb" id="viewer" aria-labelledby="lb-title">
+  <div class="g-lb-bg"></div>
+  <div class="g-lb-fig" id="lb-fig">
+    <img class="g-lb-thumb" alt="">
+    <img class="g-lb-full" alt="">
+  </div>
+  <div class="g-lb-cap">
+    <p class="g-lb-meta" id="lb-meta"></p>
+    <h2 class="g-lb-title" id="lb-title"></h2>
+  </div>
+  <button type="button" class="g-lb-btn g-lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  <button type="button" class="g-lb-btn g-lb-prev" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+  <button type="button" class="g-lb-btn g-lb-next" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
+</dialog>
+
+<canvas class="g-dust" id="dust" aria-hidden="true"></canvas>
+
+<script src="assets/js/gallery.js"></script>
+</body>
+</html>

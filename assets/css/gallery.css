@@ -1,0 +1,509 @@
+/* Gallery page (gallery.html). It loads home.css first for the fonts and base styles; this file
+   gives it its own look: a dark room the paintings float in. gallery.js adds the class
+   g-orbit-view or g-wall-view to <html> for the layout in use. */
+
+:root {
+  --g-bg: #0b0d12;
+  --g-ink: #ece8df;
+  --g-muted: #a3a8b3;
+  --g-faint: #6f7581;
+  --g-gold: #e6c58c;
+  --g-line: rgba(255, 255, 255, 0.12);
+  --g-paper: #ece6d8;
+  --g-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+.g-body {
+  min-height: 100vh;
+  color: var(--g-ink);
+  background: var(--g-bg);
+}
+/* The room: a fixed layer, so it stays put while the wall scrolls (also on phones) */
+.g-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 46% 62% at 50% -6%, rgba(255, 222, 170, 0.11), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 42%, #1a1f2b 0%, #10131a 55%, #08090c 100%);
+}
+.g-body a { color: inherit; }
+.g-body a:hover { text-decoration: none; }
+.g-body p { margin: 0; }
+
+.g-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ============ Top bar ============ */
+.g-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 24px;
+  background: linear-gradient(to bottom, rgba(8, 9, 12, 0.88), rgba(8, 9, 12, 0));
+}
+.g-wall-view .g-bar,
+html:not(.js) .g-bar {
+  background: rgba(11, 13, 18, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--g-line);
+}
+.g-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--g-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.g-body .g-home:hover { color: var(--g-ink); }
+.g-home svg { width: 19px; height: 19px; fill: currentColor; transition: transform 0.2s; }
+.g-home:hover svg { transform: translateX(-3px); }
+.g-crumb { color: var(--g-faint); }
+.g-heading {
+  margin: 0;
+  font-family: var(--g-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--g-ink);
+}
+
+.g-filters { display: flex; gap: 6px; margin-left: auto; }
+.g-chip,
+.g-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--g-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--g-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.g-chip:hover,
+.g-view:hover { color: var(--g-ink); border-color: rgba(255, 255, 255, 0.28); }
+.g-chip[aria-pressed="true"] { color: #12141a; background: var(--g-ink); border-color: var(--g-ink); }
+.g-count { opacity: 0.55; font-variant-numeric: tabular-nums; }
+.g-views {
+  display: flex;
+  gap: 2px;
+  margin-left: 10px;
+  padding: 3px;
+  border: 1px solid var(--g-line);
+  border-radius: 999px;
+}
+.g-view { padding: 4px 12px 4px 10px; border-color: transparent; background: transparent; }
+.g-view:hover { border-color: transparent; }
+.g-view[aria-pressed="true"] { color: var(--g-ink); background: rgba(255, 255, 255, 0.13); }
+.g-view svg { width: 16px; height: 16px; fill: currentColor; }
+.g-chip:focus-visible,
+.g-view:focus-visible,
+.g-home:focus-visible,
+.g-pause:focus-visible,
+.g-lb-btn:focus-visible { outline: 2px solid var(--g-gold); outline-offset: 2px; }
+/* The filters and the layout switch need JavaScript */
+html:not(.js) .g-filters,
+html:not(.js) .g-views { display: none; }
+
+/* ============ Orbit: the 3D view ============ */
+.g-orbit {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.g-orbit[hidden] { display: none; }
+.g-orbit.is-dragging { cursor: grabbing; }
+/* perspective and --cy (the height of the ring's middle) are set by gallery.js */
+.g-stage { position: absolute; inset: 0; }
+
+.g-card {
+  position: absolute;
+  left: 50%;
+  top: var(--cy, 50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: #171a22;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  box-shadow: 0 24px 46px -10px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.35);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.35s ease;
+}
+.g-card.g-paper { background: var(--g-paper); }
+.g-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.g-card img.is-loaded { opacity: 1; }
+/* Darkens a painting as it goes round the back */
+.g-shade {
+  position: absolute;
+  inset: 0;
+  background: #07080b;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;              /* its own layer: changing it every frame repaints nothing */
+}
+.g-card.is-hover {
+  box-shadow: 0 0 0 1px rgba(255, 240, 215, 0.4), 0 0 54px 6px rgba(255, 214, 150, 0.2),
+    0 28px 54px -8px rgba(0, 0, 0, 0.75);
+}
+.g-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--g-bg), 0 0 0 4px var(--g-gold), 0 28px 54px -8px rgba(0, 0, 0, 0.75);
+}
+
+/* ============ What is in front, the hint, the pause button ============ */
+.g-hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: end;
+  gap: 20px;
+  padding: 70px 24px calc(22px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 9, 12, 0.82), rgba(8, 9, 12, 0));
+}
+.g-hud[hidden] { display: none; }
+.g-hud > * { pointer-events: auto; }
+.g-hint {
+  justify-self: start;
+  padding-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--g-faint);
+  transition: opacity 0.8s ease;
+}
+.g-hint.is-gone { opacity: 0; }
+.g-hint-touch { display: none; }
+@media (hover: none) {
+  .g-hint-mouse { display: none; }
+  .g-hint-touch { display: inline; }
+}
+.g-now {
+  text-align: center;
+  min-width: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.g-now.is-changing { opacity: 0; transform: translateY(6px); }
+.g-now-meta {
+  margin: 0 0 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--g-gold);
+}
+.g-now-title {
+  font-family: var(--g-serif);
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--g-ink);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+.g-pause {
+  justify-self: end;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--g-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--g-line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.g-pause:hover { color: var(--g-ink); border-color: rgba(255, 255, 255, 0.3); }
+.g-pause svg { width: 18px; height: 18px; fill: currentColor; }
+.g-pause .g-i-play,
+.g-pause[aria-pressed="true"] .g-i-pause { display: none; }
+.g-pause[aria-pressed="true"] .g-i-play { display: block; }
+
+/* ============ Wall: every painting in columns ============ */
+.g-wall {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 100px 28px 30px;
+  list-style: none;
+  columns: 4 250px;
+  column-gap: 28px;
+}
+.g-orbit-view .g-wall,
+.g-orbit-view .g-foot { display: none; }
+.g-item { break-inside: avoid; margin: 0 0 34px; }
+.g-item[hidden] { display: none; }
+.g-item a {
+  display: block;
+  border-radius: 1px;
+  background: #171a22;
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75), 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+}
+.g-item a:hover,
+.g-item a:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 0 0 1px rgba(255, 240, 215, 0.35), 0 0 44px 4px rgba(255, 214, 150, 0.16),
+    0 26px 44px -12px rgba(0, 0, 0, 0.8);
+  outline: none;
+}
+.g-item img { display: block; width: 100%; height: auto; }
+.g-paper a { padding: 5px; background: var(--g-paper); }
+.g-name {
+  margin-top: 13px;
+  font-family: var(--g-serif);
+  font-size: 1.06rem;
+  line-height: 1.3;
+  color: var(--g-ink);
+}
+.g-body .g-meta {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g-faint);
+}
+.g-wall.is-revealing .g-item {
+  animation: g-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--n, 0) * 40ms);
+}
+@keyframes g-rise { from { opacity: 0; transform: translateY(22px); } }
+
+.g-foot {
+  position: relative;
+  z-index: 1;
+  padding: 10px 24px 44px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--g-faint);
+}
+.g-body .g-foot a { color: var(--g-muted); }
+.g-body .g-foot a:hover { color: var(--g-ink); }
+
+/* ============ The viewer ============ */
+.g-lb {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--g-ink);
+  background: transparent;
+}
+.g-lb::backdrop { background: transparent; }
+.g-lb-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 7, 10, 0.93);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.g-lb.is-open .g-lb-bg { opacity: 1; }
+/* Placed and sized by gallery.js; it flies here from the painting that was clicked */
+.g-lb-fig {
+  position: absolute;
+  transform-origin: 0 0;
+  background: #171a22;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.65);
+  touch-action: pan-y;
+}
+.g-lb-fig img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.g-lb-fig.g-paper { background: var(--g-paper); }
+.g-lb-fig.g-paper img { top: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.g-lb-full { opacity: 0; transition: opacity 0.4s ease; }
+.g-lb-full.is-loaded { opacity: 1; }
+.g-lb-cap {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 0;
+  padding: 0 0 calc(26px + env(safe-area-inset-bottom));
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.g-lb.is-open .g-lb-cap { opacity: 1; transform: none; transition-delay: 0.12s; }
+.g-lb-meta {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--g-gold);
+}
+.g-lb-title {
+  margin: 0;
+  font-family: var(--g-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--g-ink);
+}
+.g-lb-btn {
+  position: absolute;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--g-ink);
+  background: rgba(22, 24, 31, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.15s, border-color 0.15s;
+}
+.g-lb.is-open .g-lb-btn { opacity: 1; }
+.g-lb-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+.g-lb-btn svg { width: 24px; height: 24px; fill: currentColor; }
+.g-lb-close { top: calc(16px + env(safe-area-inset-top)); right: 16px; }
+.g-lb-prev,
+.g-lb-next { top: 50%; margin-top: -23px; }
+.g-lb-prev { left: 20px; }
+.g-lb-next { right: 20px; }
+.g-lb.is-single .g-lb-prev,
+.g-lb.is-single .g-lb-next { display: none; }
+
+/* ============ Dust drifting in the light ============ */
+.g-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.g-wall-view .g-dust { opacity: 0; }
+
+/* ============ Narrow screens ============ */
+/* The bar needs about 880px for the name beside the arrow; below that the arrow stands alone
+   (the link's title still names it) */
+@media (max-width: 960px) {
+  .g-home-name,
+  .g-crumb { display: none; }
+}
+@media (max-width: 760px) {
+  .g-bar {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .g-home svg { width: 22px; height: 22px; }
+  .g-heading { font-size: 1.2rem; }
+  .g-views { margin-left: auto; }
+  .g-view { padding: 5px 9px; }
+  .g-view span { display: none; }
+  /* the filters get a row of their own, which scrolls sideways if it has to */
+  .g-filters {
+    order: 3;
+    flex: 0 0 auto;
+    width: calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .g-filters::-webkit-scrollbar { display: none; }
+  .g-chip { padding: 4px 11px; font-size: 0.8rem; }
+
+  .g-hud {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 10px;
+    padding: 60px 14px calc(16px + env(safe-area-inset-bottom));
+  }
+  .g-hint { display: none; }
+  .g-now { grid-column: 2; }
+  .g-pause { grid-column: 3; }
+  .g-now-title { font-size: 1.22rem; }
+
+  .g-wall { columns: 2 140px; column-gap: 16px; padding: 116px 14px 24px; }
+  .g-item { margin-bottom: 24px; }
+  .g-name { margin-top: 9px; font-size: 0.95rem; }
+
+  .g-lb-cap { left: 64px; right: 64px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .g-lb-title { font-size: 1.2rem; }
+  .g-lb-prev,
+  .g-lb-next { top: auto; bottom: calc(18px + env(safe-area-inset-bottom)); margin: 0; width: 42px; height: 42px; }
+  .g-lb-prev { left: 12px; }
+  .g-lb-next { right: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-wall.is-revealing .g-item { animation: none; }
+  .g-item a,
+  .g-now,
+  .g-lb-bg,
+  .g-lb-cap { transition: none; }
+}
